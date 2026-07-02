@@ -1,0 +1,607 @@
+/* ==================== DESIGN SYSTEM ==================== */
+/* Using Roboto from Quasar extras */
+
+:root {
+  --primary-dark: #001489; /* UT Reflex Blue */
+  --primary-mid: #002b9e;  /* UT Royal Blue */
+  --primary-light: #4d73cf; /* UT Light Blue */
+  --accent-gold: #ffd100;   /* UT Yellow Pantone 109 C */
+  --accent-amber: #ffc72c;  /* UT Gold */
+  --accent-orange: #ff9e00;
+  --success: #00c853;
+  --danger: #ff1744;
+  --surface-dark: #f0f4f8;  /* Light background */
+  --surface-card: #ffffff;  /* White card bg */
+  --surface-elevated: #ffffff; /* Elevated white card */
+  --text-primary: #1e293b;  /* Dark slate text */
+  --text-secondary: #64748b; /* Muted slate text */
+  --border-color: rgba(0, 0, 0, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --gradient-primary: linear-gradient(135deg, #001489 0%, #002b9e 100%);
+  --gradient-gold: linear-gradient(135deg, #ffd100 0%, #ffc72c 100%);
+  --gradient-success: linear-gradient(135deg, #00c853 0%, #00e676 100%);
+  --gradient-danger: linear-gradient(135deg, #ff1744 0%, #ff5252 100%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+* {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--surface-dark);
+  color: var(--text-primary);
+}
+
+/* ==================== GLASS CARD ==================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 215, 0, 0.2);
+  box-shadow: 0 8px 32px rgba(255, 215, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ==================== STAT CARD ==================== */
+.stat-card {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-gold);
+}
+
+/* ==================== COURSE CARD ==================== */
+.course-card {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+.course-card .course-thumbnail {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.course-card:hover .course-thumbnail {
+  transform: scale(1.05);
+}
+
+.course-card .course-body {
+  padding: 16px;
+}
+
+/* ==================== BADGES ==================== */
+.badge-beginner {
+  background: rgba(0, 200, 83, 0.15);
+  color: #00c853;
+  border: 1px solid rgba(0, 200, 83, 0.3);
+}
+
+.badge-intermediate {
+  background: rgba(255, 170, 0, 0.15);
+  color: #ffaa00;
+  border: 1px solid rgba(255, 170, 0, 0.3);
+}
+
+.badge-advanced {
+  background: rgba(255, 23, 68, 0.15);
+  color: #ff1744;
+  border: 1px solid rgba(255, 23, 68, 0.3);
+}
+
+.difficulty-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-gradient {
+  background: var(--gradient-gold) !important;
+  color: #1a1a2e !important;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-transform: none;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ==================== INPUTS ==================== */
+.dark-input .q-field__control {
+  background: var(--surface-elevated);
+  border-radius: var(--radius-sm);
+}
+
+.dark-input .q-field__control::before {
+  border-color: var(--border-color);
+}
+
+/* ==================== SECTION TITLE ==================== */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #f0f6fc, #8b949e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 32px;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.2); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.animate-slide-in {
+  animation: slideInLeft 0.5s ease-out both;
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-elevated);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ==================== QUASAR OVERRIDES ==================== */
+.q-page {
+  min-height: calc(100vh - 100px);
+}
+
+.q-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+}
+
+.q-table {
+  background: var(--surface-card);
+}
+
+.q-table thead th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.q-table tbody td {
+  color: var(--text-primary);
+}
+
+.q-dialog .q-card {
+  background: var(--surface-card);
+  border: 1px solid var(--glass-border);
+}
+
+.q-menu {
+  background: var(--surface-card) !important;
+  border: 1px solid var(--glass-border);
+}
+
+.q-item {
+  color: var(--text-primary);
+}
+
+.q-item:hover {
+  background: var(--glass-bg);
+}
+
+.q-separator {
+  background: var(--border-color);
+}
+
+.q-tab-panels {
+  background: transparent;
+}
+
+/* ==================== GLOBAL OVERRIDES FOR UT BRANDING ==================== */
+.home-page,
+.dashboard-page,
+.lms-page,
+.auth-page {
+  background: #f4f7fe !important;
+}
+
+.home-page {
+  background: #ffffff !important;
+}
+
+/* Custom glow borders for cards matching UT brand */
+.glass-card:hover, .course-card:hover, .admin-link-card:hover {
+  border-color: rgba(0, 20, 137, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(0, 20, 137, 0.1) !important;
+}
+
+/* ==================== MODERN LIGHT THEME OVERRIDES FOR LEGACY PAGES ==================== */
+
+/* Page Background & Header overrides */
+.lms-page {
+  background: #f4f7fe !important;
+  min-height: 100vh;
+}
+
+.lms-page .page-bg {
+  background: radial-gradient(circle at 20% 50%, rgba(0, 20, 137, 0.04) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(255, 209, 0, 0.04) 0%, transparent 50%) !important;
+}
+
+.lms-page .page-header .text-white {
+  color: var(--text-primary) !important;
+}
+.lms-page .page-header .text-grey-4,
+.lms-page .page-header .text-grey-5 {
+  color: var(--text-secondary) !important;
+}
+
+/* Typography, Section Title */
+.lms-page .section-title {
+  color: var(--text-primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+  font-weight: 700 !important;
+}
+
+.lms-page .text-white:not(.q-btn):not(.q-btn *):not(.q-chip):not(.q-chip *):not(.q-badge):not(.q-badge *),
+.lms-page .text-subtitle1.text-white:not(.q-btn):not(.q-chip):not(.q-badge),
+.lms-page .text-subtitle2.text-white:not(.q-btn):not(.q-chip):not(.q-badge),
+.lms-page .text-h4.text-white:not(.q-btn):not(.q-chip):not(.q-badge),
+.lms-page .text-h5.text-white:not(.q-btn):not(.q-chip):not(.q-badge),
+.lms-page .text-h6.text-white:not(.q-btn):not(.q-chip):not(.q-badge) {
+  color: var(--text-primary) !important;
+}
+
+.lms-page .text-grey-4,
+.lms-page .text-grey-5 {
+  color: var(--text-secondary) !important;
+}
+
+/* Cards (Glass, Content, Assessment, Rec) */
+.lms-page .glass-card,
+.lms-page .content-card,
+.lms-page .assessment-card,
+.lms-page .rec-card,
+.lms-page .course-card {
+  background: #ffffff !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+}
+
+.lms-page .glass-card:hover,
+.lms-page .content-card:hover,
+.lms-page .assessment-card:hover,
+.lms-page .rec-card:hover,
+.lms-page .course-card:hover {
+  border-color: rgba(0, 20, 137, 0.15) !important;
+  box-shadow: 0 8px 24px rgba(0, 20, 137, 0.08) !important;
+}
+
+/* Inner block containers */
+.lms-page .bg-black-10 {
+  background: #f8fafc !important;
+  border: 1px solid rgba(0, 0, 0, 0.03) !important;
+}
+.lms-page .bg-black-20 {
+  background: #f1f5f9 !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+.lms-page .border-accent {
+  border: 1px solid rgba(0, 20, 137, 0.15) !important;
+}
+
+/* List Items (Evidence, Artifacts) */
+.lms-page .evidence-list-item,
+.lms-page .artifact-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  color: var(--text-primary) !important;
+}
+.lms-page .evidence-list-item:hover,
+.lms-page .artifact-item:hover {
+  background: rgba(0, 20, 137, 0.02) !important;
+}
+.lms-page .active-evidence-item {
+  background: rgba(0, 20, 137, 0.05) !important;
+  border-color: var(--primary-mid) !important;
+}
+.lms-page .active-evidence-item .text-white {
+  color: var(--primary-mid) !important;
+}
+
+.lms-page .info-block {
+  background: #f8fafc !important;
+  border-left: 4px solid var(--primary-mid) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Form Inputs & Select Boxes inside lms-page */
+.lms-page .q-field--filled.q-field--dark .q-field__control {
+  background: #f8fafc !important;
+  color: var(--text-primary) !important;
+}
+.lms-page .q-field--filled.q-field--dark .q-field__native,
+.lms-page .q-field--filled.q-field--dark .q-field__prefix,
+.lms-page .q-field--filled.q-field--dark .q-field__suffix,
+.lms-page .q-field--filled.q-field--dark .q-field__input {
+  color: var(--text-primary) !important;
+}
+.lms-page .q-field--filled.q-field--dark .q-placeholder,
+.lms-page .q-field--filled.q-field--dark .q-field__label {
+  color: var(--text-secondary) !important;
+}
+
+.lms-page .q-field--outlined.q-field--dark .q-field__control {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  color: var(--text-primary) !important;
+}
+.lms-page .q-field--outlined.q-field--dark .q-field__native {
+  color: var(--text-primary) !important;
+}
+.lms-page .q-field--outlined.q-field--dark .q-placeholder,
+.lms-page .q-field--outlined.q-field--dark .q-field__label {
+  color: var(--text-secondary) !important;
+}
+
+/* Expansion Items (Accordions) */
+.lms-page .q-expansion-item--dark {
+  color: var(--text-primary) !important;
+}
+.lms-page .q-expansion-item--dark .q-expansion-item__container {
+  border: 1px solid rgba(0,0,0,0.05) !important;
+  background: #ffffff !important;
+}
+.lms-page .q-expansion-item--dark .bg-black-10 {
+  background: #f8fafc !important;
+}
+
+/* Tables (q-table) inside lms-page */
+.lms-page .q-table--dark {
+  background: #ffffff !important;
+  color: var(--text-primary) !important;
+}
+.lms-page .q-table--dark thead tr th {
+  color: var(--text-secondary) !important;
+  background: #f8fafc !important;
+  border-bottom: 1px solid rgba(0,0,0,0.06) !important;
+}
+.lms-page .q-table--dark tbody tr td {
+  border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+}
+.lms-page .q-table__bottom--dark {
+  background: #ffffff !important;
+  border-top: 1px solid rgba(0,0,0,0.06) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Toggle Buttons */
+.lms-page .q-btn-toggle {
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
+.lms-page .q-btn-toggle .q-btn--push {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* ==================== DIALOGS & OVERLAYS OVERRIDES ==================== */
+.q-dialog .glass-card,
+.q-dialog .content-card {
+  background: #ffffff !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+.q-dialog .text-white:not(.q-btn):not(.q-btn *):not(.q-chip):not(.q-chip *):not(.q-badge):not(.q-badge *),
+.q-dialog .text-h6.text-white:not(.q-btn):not(.q-chip):not(.q-badge) {
+  color: var(--text-primary) !important;
+}
+.q-dialog .text-grey-4,
+.q-dialog .text-grey-5 {
+  color: var(--text-secondary) !important;
+}
+.q-dialog .bg-black-10 {
+  background: #f8fafc !important;
+}
+.q-dialog .bg-black-20 {
+  background: #f1f5f9 !important;
+}
+.q-dialog .q-field--dark .q-field__control {
+  background: #f8fafc !important;
+  color: var(--text-primary) !important;
+}
+.q-dialog .q-field--dark .q-field__native,
+.q-dialog .q-field--dark .q-placeholder,
+.q-dialog .q-field--dark .q-field__label {
+  color: var(--text-primary) !important;
+}
+
+/* ==================== GLOBAL TYPOGRAPHY ACCESSIBILITY SCALING ==================== */
+body {
+  font-size: 15px !important;
+}
+
+.text-caption,
+.q-item__label--caption {
+  font-size: 0.85rem !important; /* ~13.5px instead of 12px */
+  line-height: 1.5 !important;
+}
+
+.text-subtitle2 {
+  font-size: 0.95rem !important; /* ~15px instead of 14px */
+}
+
+.text-subtitle1 {
+  font-size: 1.05rem !important; /* ~16.5px instead of 16px */
+}
+
+.text-body2 {
+  font-size: 0.95rem !important;
+}
+
+.text-body1 {
+  font-size: 1.05rem !important;
+}
+
+.q-table tbody td {
+  font-size: 0.95rem !important;
+}
+
+.q-table thead th {
+  font-size: 0.85rem !important;
+}
+
+.q-chip .q-chip__content {
+  font-size: 0.8rem !important;
+}
+
+.q-field__native, 
+.q-field__prefix, 
+.q-field__suffix, 
+.q-field__input {
+  font-size: 15px !important;
+}
+
+.q-field__label {
+  font-size: 15px !important;
+}
+
+/* Sidebar Menu Specific Font Size */
+.drawer-bg .drawer-item,
+.drawer-bg :deep(.drawer-item) {
+  font-size: 15px !important;
+  padding: 10px 16px !important;
+}
+
+.drawer-bg .nav-section-label,
+.drawer-bg :deep(.nav-section-label) {
+  font-size: 12px !important;
+  letter-spacing: 1.2px !important;
+  font-weight: 700 !important;
+}
+
+/* Solid background button/chip contrast safety rules */
+.lms-page .q-btn.bg-primary,
+.lms-page .q-btn.bg-secondary,
+.lms-page .q-btn.bg-positive,
+.lms-page .q-btn.bg-negative,
+.lms-page .q-btn.bg-info,
+.lms-page .q-btn.bg-warning,
+.lms-page .q-btn.bg-blue,
+.lms-page .q-btn.bg-blue-8,
+.lms-page .q-btn.bg-green,
+.lms-page .q-btn.bg-red,
+.lms-page .q-btn.bg-purple,
+.lms-page .q-btn.bg-indigo,
+.lms-page .q-btn.bg-teal,
+.lms-page .q-btn.bg-orange,
+.lms-page .q-btn.bg-dark,
+.q-dialog .q-btn.bg-primary,
+.q-dialog .q-btn.bg-secondary,
+.q-dialog .q-btn.bg-positive,
+.q-dialog .q-btn.bg-negative,
+.q-dialog .q-btn.bg-dark,
+.lms-page .q-chip.bg-primary,
+.lms-page .q-chip.bg-secondary,
+.lms-page .q-chip.bg-positive,
+.lms-page .q-chip.bg-negative,
+.lms-page .q-chip.bg-dark {
+  color: #ffffff !important;
+}
+.lms-page .q-btn.bg-primary .q-btn__content,
+.lms-page .q-btn.bg-secondary .q-btn__content,
+.lms-page .q-btn.bg-positive .q-btn__content,
+.lms-page .q-btn.bg-negative .q-btn__content,
+.lms-page .q-btn.bg-blue .q-btn__content,
+.lms-page .q-btn.bg-blue-8 .q-btn__content,
+.lms-page .q-btn.bg-green .q-btn__content,
+.lms-page .q-btn.bg-red .q-btn__content,
+.lms-page .q-btn.bg-purple .q-btn__content,
+.lms-page .q-btn.bg-indigo .q-btn__content,
+.lms-page .q-btn.bg-teal .q-btn__content,
+.lms-page .q-btn.bg-orange .q-btn__content,
+.lms-page .q-btn.bg-dark .q-btn__content,
+.q-dialog .q-btn.bg-primary .q-btn__content,
+.q-dialog .q-btn.bg-secondary .q-btn__content,
+.q-dialog .q-btn.bg-positive .q-btn__content,
+.q-dialog .q-btn.bg-negative .q-btn__content,
+.q-dialog .q-btn.bg-dark .q-btn__content {
+  color: #ffffff !important;
+}
+
